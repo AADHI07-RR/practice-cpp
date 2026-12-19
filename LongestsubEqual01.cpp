@@ -1,41 +1,24 @@
-public class Main {
+#include <iostream>
+#include <map>
+using namespace std;
 
-    public static int longestEqual01(String s) {
-        int n = s.length();
-
-        int[] firstIndex = new int[2 * n + 1];
-
-        for (int i = 0; i < firstIndex.length; i++) {
-            firstIndex[i] = -2;
+int main() {
+    string in;
+    cin>>in;
+    map<int,int> m;
+    int val=0,maxlength=0,l=in.size();
+    m[0]=-1;
+    for(int i=0;i<l;i++){
+        if(in[i]=='1'){
+            val+=1;
+        }else{
+            val-=1;
         }
-
-        int sum = 0;
-        int maxLen = 0;
-
-        firstIndex[n] = -1;
-
-        for (int i = 0; i < n; i++) {
-
-            if (s.charAt(i) == '0')
-                sum--;
-            else
-                sum++;
-
-            int idx = sum + n;
-
-            if (firstIndex[idx] != -2) {
-                maxLen = Math.max(maxLen, i - firstIndex[idx]);
-            } else {
-                firstIndex[idx] = i;
-            }
+        if(m.find(val)!=m.end()){
+            maxlength=max(maxlength,i-m[val]);
+        }else{
+            m[val]=i;
         }
-
-        return maxLen;
     }
-
-    public static void main(String[] args) {
-        String s = "1011001";
-
-        System.out.println(longestEqual01(s));
+    cout<<maxlength;
     }
-}
